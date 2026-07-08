@@ -13,6 +13,8 @@
   "deposit.cex.amount.min.title": "Minimum deposit amount",
   "deposit.cex.awaiting.title": "Awaiting deposit",
   "deposit.cex.transfer.title": "Deposit to Hydration",
+  "deposit.cex.transfer.confirming.title": "Confirming deposit",
+  "deposit.cex.transfer.confirming.description": "Waiting for your deposit to be confirmed. This usually takes less than a minute.",
   "deposit.cex.transfer.button": "Confirm deposit",
   "deposit.cex.transfer.destination": "Destination account",
   "deposit.cex.transfer.ongoing.status": "Ongoing",

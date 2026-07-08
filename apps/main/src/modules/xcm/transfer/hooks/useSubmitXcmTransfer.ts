@@ -6,7 +6,11 @@ import { useMutation } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
 
 import { useCrossChainConfigService } from "@/api/xcm"
-import { isEvmApproveCall, isEvmCall } from "@/modules/transactions/utils/xcm"
+import {
+  isEvmApproveCall,
+  isEvmCall,
+  isSubstrateCall,
+} from "@/modules/transactions/utils/xcm"
 import { PendingApproval } from "@/modules/xcm/transfer/components/PendingApproval/PendingApproval"
 import { useApprovalTrackingStore } from "@/modules/xcm/transfer/hooks/useApprovalTrackingStore"
 import { XcmFormValues } from "@/modules/xcm/transfer/hooks/useXcmFormSchema"
@@ -105,11 +109,17 @@ export const useSubmitXcmTransfer = (options: XcmTransferOptions = {}) => {
 
         const destFee = await transfer.estimateDestinationFee(srcAmount)
 
+        const signerFeeAsset =
+          isSubstrateCall(call) && call?.txOptions?.asset
+            ? call.txOptions.asset
+            : undefined
+
         return {
           title: t("form.title"),
           description: t("tx.description", i18nVars),
           invalidateQueries: [["xcm", "transfer"]],
           tx,
+          signerFeeAsset,
           toasts: {
             submitted: t("tx.toast.submitted", i18nVars),
             success: t("tx.toast.success", i18nVars),
